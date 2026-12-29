@@ -170,6 +170,8 @@ yeri burasıdır.
 ## Bilmekte fayda var
 
 - Nokta ile başlayan gizli dosyalara hiç dokunulmaz.
+- Göreli bir `source` yolu, foldersort'u çalıştırdığın klasöre göre çözümlenir.
+  İşlemi başka bir klasörden de geri alabilirsin.
 - Hedef klasörün içindeki dosyalar atlanır, yani aynı komutu iki kez çalıştırmak
   güvenlidir.
 - `foldersort undo` yalnızca en son çalıştırmayı geri alır;

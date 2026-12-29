@@ -24,6 +24,10 @@ class Config:
     on_conflict: str = "rename"  # rename | skip | overwrite
     exclude: list[str] = field(default_factory=list)
 
+    def __post_init__(self) -> None:
+        # Match resolved target paths and keep journal entries valid across working directories.
+        self.source = self.source.resolve()
+
     @classmethod
     def load(cls, path: Path) -> Config:
         try:

@@ -43,6 +43,20 @@ def test_plan_ignores_files_already_in_target(tmp_path):
     assert organizer.plan(make_config(tmp_path, recursive=True)) == []
 
 
+def test_relative_source_skips_filed_files_and_supports_undo_elsewhere(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    Path("a.png").write_bytes(b"image")
+    config = make_config(Path("."), recursive=True)
+
+    performed = organizer.apply(organizer.plan(config))
+    assert Path("Images/a.png").read_bytes() == b"image"
+    assert organizer.plan(config) == []
+
+    monkeypatch.chdir("Images")
+    organizer.undo(performed)
+    assert (tmp_path / "a.png").read_bytes() == b"image"
+
+
 def test_first_matching_rule_wins(tmp_path):
     (tmp_path / "screenshot1.png").write_bytes(b"x")
     rules = [
