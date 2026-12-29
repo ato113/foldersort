@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- With a relative `source`, recursive runs now skip files already in target folders
+  and new runs can be undone from another working directory.
+
 ## [0.2.0] - 2026-10-31
 
 ### Changed

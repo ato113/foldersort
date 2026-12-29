@@ -149,6 +149,8 @@ Conditions you leave out are ignored.
 ## Good to know
 
 - Hidden files (starting with `.`) are never touched.
+- A relative `source` is resolved from the working directory when you run foldersort.
+  You can undo that run from another directory.
 - Files already inside a target folder are left alone, so running twice is safe.
 - `foldersort undo` reverses the most recent run only; `foldersort undo --list` shows the history.
   The journal lives in `~/.local/share/foldersort/journal.jsonl`.
